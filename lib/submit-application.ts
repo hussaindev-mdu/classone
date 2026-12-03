@@ -11,6 +11,7 @@ const FALLBACK = `We couldn't send your application right now. Please try again,
  *  - Server builds (Vercel): multipart POST to /api/careers (Resend with attachment).
  *  - Static export (GitHub Pages): multipart POST to Web3Forms. File attachments
  *    need a Web3Forms Pro access key; the key's inbox (info@) receives it.
+ *    The key lives in siteConfig.forms.web3formsKey.
  */
 export async function submitApplication(data: ApplicationData, resume: File): Promise<ApplicationResult> {
   if (data.website) return { ok: true }; // honeypot
@@ -24,9 +25,9 @@ export async function submitApplication(data: ApplicationData, resume: File): Pr
     return res.ok && body.ok ? { ok: true } : { ok: false, error: body.error ?? FALLBACK, fieldErrors: body.fieldErrors };
   }
 
-  const key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+  const key = siteConfig.forms.web3formsKey;
   if (!key) {
-    console.error("[careers] NEXT_PUBLIC_WEB3FORMS_KEY is not set for the static build.");
+    console.error("[careers] siteConfig.forms.web3formsKey is not set.");
     return { ok: false, error: FALLBACK };
   }
 

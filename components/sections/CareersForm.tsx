@@ -353,7 +353,7 @@ export function CareersForm() {
                   {...register("consent")}
                 />
                 <span>
-                  I agree to ClassOne Consulting storing and using my details and resume to contact me about job
+                  I agree to Classone Consulting (OPC) Private Limited storing and using my details and resume to contact me about job
                   opportunities. <span className="text-red-bright" aria-hidden>*</span>
                 </span>
               </label>

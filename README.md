@@ -86,7 +86,6 @@ Copy `.env.example` to `.env.local` for local development:
 | `CONTACT_TO_EMAIL` | yes | Inbox that receives enquiries. Comma-separate multiple addresses. |
 | `CONTACT_FROM_EMAIL` | recommended | Sender, e.g. `ClassOne Website <website@yourdomain.in>`. Must be on a domain verified in Resend. Falls back to `onboarding@resend.dev`, which can only deliver to your own Resend account email. |
 | `NEXT_PUBLIC_SITE_URL` | recommended | Production URL used for canonical, Open Graph, sitemap and JSON-LD. |
-| `NEXT_PUBLIC_WEB3FORMS_KEY` | GitHub Pages only | Contact form delivery for the static export (see below). |
 
 If `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is missing, the form shows a friendly
 "temporarily unavailable, please call or WhatsApp us" message, and nothing the visitor typed is lost.
@@ -111,8 +110,9 @@ GitHub Pages only serves static files, so `npm run build:pages` (`GITHUB_PAGES=t
 - every route is pre-rendered to HTML, including all eight service pages and `404.html`;
 - the `/api/contact` route is left out of this build (it lives in `route.server.ts`, which only the
   server build picks up);
-- the contact form sends enquiries through [Web3Forms](https://web3forms.com) (free, emails the
-  owner) instead. Client-side validation and the honeypot still apply. Web3Forms does its own spam
+- the contact form sends enquiries through [Formspree](https://formspree.io) and the careers form
+  sends applications (with resume) through [Web3Forms](https://web3forms.com); both email the
+  owner. Client-side validation and the honeypot still apply. Both services do their own spam
   filtering, but there is no server-side rate limit of ours on this target;
 - `BASE_PATH` (e.g. `/classone`) is applied to routes and to every asset URL,
   including the hero image (`lib/base-path.ts`);
@@ -130,9 +130,11 @@ GitHub Pages only serves static files, so `npm run build:pages` (`GITHUB_PAGES=t
    ```
 
 2. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Get a free access key at web3forms.com using the owner's email address, then add it under
-   **Settings → Secrets and variables → Actions → New repository secret** as
-   `WEB3FORMS_ACCESS_KEY`.
+3. Set the form keys in `lib/site-config.ts` under `forms` (they are public by design):
+   - `formspreeFormId`: create a form at formspree.io with the owner's email address; the ID is
+     the part after `/f/` in the form's endpoint.
+   - `web3formsKey`: an access key from web3forms.com registered with the owner's email address
+     (resume attachments need a Pro key).
 4. Push to `main` (or run the workflow manually). `.github/workflows/deploy-pages.yml` builds with
    the correct base path and site URL and publishes `out/`. The site appears at
    `https://<you>.github.io/<repo>/`.

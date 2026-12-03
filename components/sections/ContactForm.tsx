@@ -15,13 +15,33 @@ import {
 import { Button } from "@/components/ui/Button";
 import { Field, inputClass, describedBy, SelectChevron as Chevron } from "@/components/ui/FormField";
 import { submitContact } from "@/lib/submit-contact";
+import { siteConfig } from "@/lib/site-config";
+import { WhatsAppIcon } from "@/components/ui/Icons";
 import { EASE } from "@/lib/motion";
 
 type Status =
   | { state: "idle" }
   | { state: "submitting" }
   | { state: "success" }
-  | { state: "error"; message: string };
+  | { state: "error"; message: string; whatsapp?: string };
+
+/** WhatsApp link with the visitor's enquiry pre-filled, offered when the form can't send. */
+function whatsappEnquiryHref(d: ContactData) {
+  const lines = [
+    "Hi ClassOne, I tried to send an enquiry from your website:",
+    "",
+    `Name: ${d.fullName}`,
+    d.company && `Company: ${d.company}`,
+    `Phone: ${d.phone}`,
+    `Email: ${d.email}`,
+    d.service && `Service needed: ${d.service}`,
+    d.companySize && `Company size: ${d.companySize}`,
+    d.message && `Message: ${d.message}`,
+  ].filter(Boolean);
+  return `https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
+const SEND_FAILED = "Sorry, we couldn't send your enquiry right now. Please contact us on WhatsApp instead.";
 
 /** The success panel mounts after the form's exit animation; focus it then so screen readers announce it. */
 const focusOnMount = (el: HTMLDivElement | null) => el?.focus();
@@ -76,15 +96,15 @@ export function ContactForm() {
         }
       }
       // Input is intentionally kept so nothing has to be retyped.
-      setStatus({
-        state: "error",
-        message: body.error ?? "Something went wrong sending your message. Please try again.",
-      });
+      // Validation errors: let them fix the fields. Anything else (service down,
+      // free monthly limit reached): offer WhatsApp with the enquiry pre-filled.
+      setStatus(
+        body.fieldErrors
+          ? { state: "error", message: body.error ?? "Please correct the highlighted fields." }
+          : { state: "error", message: SEND_FAILED, whatsapp: whatsappEnquiryHref(data) },
+      );
     } catch {
-      setStatus({
-        state: "error",
-        message: "We couldn't reach the server. Check your connection and try again. Your details are still here.",
-      });
+      setStatus({ state: "error", message: SEND_FAILED, whatsapp: whatsappEnquiryHref(data) });
     }
   };
 
@@ -273,7 +293,22 @@ export function ContactForm() {
 
             <div className="flex flex-col gap-5 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
               <div aria-live="polite" role="status" className="min-h-[1.5rem] text-sm">
-                {status.state === "error" && <p className="text-red-bright">{status.message}</p>}
+                {status.state === "error" && (
+                  <>
+                    <p className="text-red-bright">{status.message}</p>
+                    {status.whatsapp && (
+                      <a
+                        href={status.whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 inline-flex items-center gap-2 bg-[#25D366] px-4 py-2.5 text-[13px] font-medium text-white transition-opacity hover:opacity-90"
+                      >
+                        <WhatsAppIcon className="h-4 w-4" />
+                        Send this enquiry on WhatsApp
+                      </a>
+                    )}
+                  </>
+                )}
                 {submitting && <span className="sr-only">Sending your message…</span>}
               </div>
               <Button type="submit" arrow={!submitting} disabled={submitting} aria-disabled={submitting} className="sm:min-w-[240px]">

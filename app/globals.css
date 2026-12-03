@@ -59,6 +59,81 @@
   }
 }
 
+/* Floating WhatsApp button: emojis, pulse ring, gentle wiggle. */
+.wa-emoji {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: wa-emoji-float 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes wa-emoji-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--wa-drift) * 0.2), -110%) scale(1.1) rotate(calc(var(--wa-rotate) * 0.3));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--wa-drift)), -420%) scale(0.9) rotate(var(--wa-rotate));
+  }
+}
+
+.wa-pulse {
+  opacity: 0;
+  animation: wa-pulse 3.5s ease-out infinite;
+}
+@keyframes wa-pulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+.wa-wiggle {
+  animation: wa-wiggle 7s ease-in-out infinite;
+}
+.wa-wiggle:hover {
+  animation: none;
+}
+@keyframes wa-wiggle {
+  0%,
+  88%,
+  100% {
+    rotate: 0deg;
+  }
+  90% {
+    rotate: -12deg;
+  }
+  92% {
+    rotate: 10deg;
+  }
+  94% {
+    rotate: -6deg;
+  }
+  96% {
+    rotate: 3deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-emoji,
+  .wa-pulse,
+  .wa-wiggle {
+    animation: none;
+  }
+  .wa-emoji {
+    display: none;
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

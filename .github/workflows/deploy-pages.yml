@@ -37,8 +37,6 @@ jobs:
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
-          # Web3Forms access key for the contact form (Settings → Secrets → Actions).
-          NEXT_PUBLIC_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

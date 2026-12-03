@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
  * Two deploy targets:
  *  - default (Vercel / `next start`): full app incl. the /api/contact route (Resend).
  *  - GITHUB_PAGES=true: static export to /out for GitHub Pages. No server, so
- *    the API route is excluded and the contact form posts to Web3Forms instead.
+ *    the API route is excluded and the contact form posts to Formspree instead.
  *    BASE_PATH is the repo sub-path (e.g. "/classone"), empty for user/org sites
  *    or custom domains.
  */
