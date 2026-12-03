@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { intro } from "@/lib/content";
+import { siteConfig } from "@/lib/site-config";
 import { withBase } from "@/lib/base-path";
 
 const highlights = ["14+ years of HR experience", "India & UAE", "Founder-led practice"];
@@ -32,11 +33,12 @@ export function StaticHero() {
       {/* Copy */}
       <div className="container-site relative flex flex-col justify-center pb-16 pt-4 md:min-h-[100svh] md:pb-28 md:pt-32">
         <div className="max-w-2xl">
-          <p className="label mb-6 flex items-center gap-4">
-            <span aria-hidden className="h-px w-10 bg-red" />
-            {intro.positioning}
-          </p>
           <h1 id="home-title" className="display text-[clamp(2.5rem,5.5vw,5rem)] leading-[0.95]">
+            {/* Eyebrow is part of the h1 so the main heading carries the search phrase. */}
+            <span className="label mb-6 flex items-center gap-4 !leading-normal">
+              <span aria-hidden className="h-px w-10 bg-red" />
+              {intro.positioning} in {siteConfig.city}
+            </span>
             People<span className="text-red">.</span>
             <br />
             Performance<span className="text-red">.</span>

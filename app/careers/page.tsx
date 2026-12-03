@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CareersForm } from "@/components/sections/CareersForm";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Careers",
+export const metadata: Metadata = pageMetadata({
+  title: "Careers: Jobs via HR Consultants in Chennai",
   description:
     "Looking for your next role? Share your profile and resume with ClassOne Consulting, Chennai, and we'll contact you when a suitable opportunity comes up.",
-  alternates: { canonical: "/careers" },
-};
+  path: "/careers",
+});
 
 /* DRAFT COPY: confirm wording with ClassOne. */
 const steps = [

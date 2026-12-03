@@ -6,6 +6,8 @@ import { Nav } from "@/components/ui/Nav";
 import { Footer } from "@/components/sections/Footer";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { Analytics } from "@/components/ui/Analytics";
+import { ogImage } from "@/lib/seo";
 import "./globals.css";
 
 const display = Oswald({
@@ -21,15 +23,7 @@ const sans = Inter({
   display: "swap",
 });
 
-const title = `ClassOne Consulting | People-Centred HR Consulting in ${siteConfig.city}`;
-
-// Absolute URL: avoids the base path being applied twice on GitHub Pages.
-const ogImage = {
-  url: `${siteConfig.url}/og-image.jpg`,
-  width: 1200,
-  height: 630,
-  alt: "The ClassOne Consulting office building at night with red LED lines and the illuminated C1 logo.",
-};
+const title = `HR Consulting Company in ${siteConfig.city} | ${siteConfig.name}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -37,16 +31,28 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
-    "HR consulting",
-    "HR advisory",
-    "talent acquisition",
-    "HR policies",
-    "performance management",
-    "learning and development",
-    "HR operations",
-    siteConfig.city,
+    "HR consulting Chennai",
+    "HR consultants in Chennai",
+    "HR consulting company Chennai",
+    "HR outsourcing Chennai",
+    "HR services for startups",
+    "HR services for SMEs",
+    "recruitment consultants Chennai",
+    "payroll services Chennai",
+    "HR policy and employee handbook",
+    "performance management system",
+    "HR compliance",
     "ClassOne Consulting",
   ],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "Business consulting",
+  formatDetection: { telephone: false, email: false, address: false },
+  verification: {
+    ...(siteConfig.seo.googleSiteVerification ? { google: siteConfig.seo.googleSiteVerification } : {}),
+    ...(siteConfig.seo.bingSiteVerification ? { other: { "msvalidate.01": siteConfig.seo.bingSiteVerification } } : {}),
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -62,7 +68,11 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [ogImage.url],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
 };
 
 export const viewport: Viewport = {
@@ -87,6 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <WhatsAppButton />
         </MotionConfig>
+        <Analytics />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "./Reveal";
 import { Hexagon } from "./Hexagon";
+import { BreadcrumbJsonLd } from "./JsonLd";
 
 type Crumb = { label: string; href?: string };
 
@@ -19,6 +20,7 @@ export function PageHeader({
   const trail: Crumb[] = [{ label: "Home", href: "/" }, ...crumbs];
   return (
     <header className="relative overflow-hidden border-b border-line pb-20 pt-36 md:pb-28 md:pt-48">
+      <BreadcrumbJsonLd trail={trail} />
       <Hexagon
         className="pointer-events-none absolute -right-24 top-16 h-[420px] w-[390px] text-white/[0.05] md:right-[6%] md:h-[520px] md:w-[480px]"
         strokeWidth={1}

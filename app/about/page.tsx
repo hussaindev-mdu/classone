@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { intro } from "@/lib/content";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { About } from "@/components/sections/About";
@@ -11,12 +12,12 @@ import { Industries } from "@/components/sections/Industries";
 // import { Testimonials } from "@/components/sections/Testimonials";
 import { CtaBand } from "@/components/sections/CtaBand";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us: HR Consultants in Chennai",
   description:
-    "ClassOne Consulting is a founder-led HR consulting practice in Chennai, shaped by more than 14 years of HR experience across India and the UAE.",
-  alternates: { canonical: "/about" },
-};
+    "Meet ClassOne Consulting, a founder-led HR consulting firm in Chennai led by Kumaran Ilangovan, with 14+ years of HR experience across India and the UAE.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

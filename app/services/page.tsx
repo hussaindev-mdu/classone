@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { intro } from "@/lib/content";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Services } from "@/components/sections/Services";
 import { Industries } from "@/components/sections/Industries";
 import { CtaBand } from "@/components/sections/CtaBand";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMetadata({
+  title: "HR Consulting Services in Chennai",
   description:
-    "Eleven HR services covering the complete employee lifecycle, from HR strategy, workforce planning and recruitment to payroll, performance, training, engagement and employee separation.",
-  alternates: { canonical: "/services" },
-};
+    "Complete HR services in Chennai: HR strategy, recruitment, HR policies, payroll processing, performance management, training, employee engagement and exits.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

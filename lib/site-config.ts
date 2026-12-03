@@ -70,6 +70,22 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/classoneconsulting", // PLACEHOLDER
   },
 
+  // Google Maps link for the office (used in structured data).
+  mapUrl:
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent("ClassOne Consulting, 1st Cross Street, Lakshmi Nagar, Thoraipakkam, Chennai 600097"),
+
+  // SEO / analytics. Leave empty to switch off.
+  seo: {
+    // Google Search Console → Add property → "HTML tag" method → copy only the
+    // content="..." value. PLACEHOLDER
+    googleSiteVerification: "",
+    // Bing Webmaster Tools → "Meta tag" method → content value. PLACEHOLDER
+    bingSiteVerification: "",
+    // Google Analytics 4 Measurement ID, e.g. "G-XXXXXXXXXX". PLACEHOLDER
+    googleAnalyticsId: "",
+  },
+
   // Optional: business hours for JSON-LD. PLACEHOLDER.
   hours: "Mo-Sa 09:30-18:30",
 } as const;

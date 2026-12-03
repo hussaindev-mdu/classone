@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { FaqJsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Process } from "@/components/sections/Process";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
 
-export const metadata: Metadata = {
-  title: "Process",
+export const metadata: Metadata = pageMetadata({
+  title: "How We Work: Our HR Consulting Process",
   description:
-    "Understand, design, implement: how ClassOne Consulting works with your business.",
-  alternates: { canonical: "/process" },
-};
+    "How ClassOne Consulting delivers HR consulting in three steps: understand your business, design a practical HR plan, then implement it. Plus answers to common questions.",
+  path: "/process",
+});
 
 /** Answers based on the company profile. PLACEHOLDER: confirm pricing with ClassOne. */
 const faqs = [
@@ -38,6 +40,7 @@ const faqs = [
 export default function ProcessPage() {
   return (
     <>
+      <FaqJsonLd faqs={faqs.filter((f) => !f.a.includes("PLACEHOLDER"))} />
       <PageHeader
         label="Process"
         title="How we work."

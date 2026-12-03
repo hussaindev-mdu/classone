@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { ServiceJsonLd } from "@/components/ui/JsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allServices, getService, serviceNumber } from "@/lib/content";
@@ -17,11 +19,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getService((await params).slug);
   if (!service) return {};
-  return {
-    title: service.name,
-    description: `${service.description} HR consulting by ClassOne Consulting, Chennai.`,
-    alternates: { canonical: `/services/${service.slug}` },
-  };
+  return pageMetadata({
+    title: `${service.name} Services in Chennai`,
+    description: `${service.description} Expert ${service.name} support for startups and SMEs in Chennai from ClassOne Consulting.`,
+    path: `/services/${service.slug}`,
+  });
 }
 
 /*
@@ -36,6 +38,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
+      <ServiceJsonLd name={service.name} description={service.overview} slug={service.slug} />
       <PageHeader
         label={`${serviceNumber(service)} — HR Consulting`}
         title={service.name}

@@ -1,49 +1,159 @@
 import { siteConfig } from "@/lib/site-config";
 import { allServices, founder } from "@/lib/content";
+import { absoluteUrl } from "@/lib/seo";
 
-/** ProfessionalService structured data built from site-config.ts. */
-export function JsonLd() {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": `${siteConfig.url}/#organization`,
-    name: siteConfig.name,
-    legalName: siteConfig.legalName,
-    taxID: siteConfig.registration.gstin,
-    identifier: { "@type": "PropertyValue", propertyID: "CIN", value: siteConfig.registration.cin },
-    foundingDate: siteConfig.registration.incorporated,
-    slogan: siteConfig.tagline,
-    description: siteConfig.description,
-    url: siteConfig.url,
-    logo: `${siteConfig.url}/logo.png`,
-    image: `${siteConfig.url}/og-image.jpg`,
-    telephone: siteConfig.phone.tel,
-    email: siteConfig.email,
-    address: {
-      "@type": "PostalAddress",
-      ...(siteConfig.address.street ? { streetAddress: siteConfig.address.street } : {}),
-      addressLocality: siteConfig.address.locality,
-      addressRegion: siteConfig.address.region,
-      ...(siteConfig.address.postalCode ? { postalCode: siteConfig.address.postalCode } : {}),
-      addressCountry: siteConfig.address.country,
-    },
-    areaServed: { "@type": "Country", name: "India" },
-    openingHours: siteConfig.hours,
-    founder: { "@type": "Person", name: founder.name, jobTitle: founder.role },
-    sameAs: [siteConfig.social.linkedin, siteConfig.social.instagram],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Services",
-      itemListElement: allServices.map((s) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: s.name, description: s.description },
-      })),
-    },
-  };
+const ORG_ID = `${siteConfig.url}/#organization`;
+const WEBSITE_ID = `${siteConfig.url}/#website`;
+
+/** Renders any schema.org object as a JSON-LD script tag. */
+export function JsonLdScript({ data }: { data: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
+
+/** Site-wide structured data: the business (ProfessionalService / LocalBusiness) and the website. */
+export function JsonLd() {
+  const sameAs = [siteConfig.social.linkedin, siteConfig.social.instagram].filter(Boolean);
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": ORG_ID,
+        name: siteConfig.name,
+        alternateName: ["ClassOne", "Class1 Consulting", "ClassOne HR Consulting"],
+        legalName: siteConfig.legalName,
+        taxID: siteConfig.registration.gstin,
+        identifier: { "@type": "PropertyValue", propertyID: "CIN", value: siteConfig.registration.cin },
+        foundingDate: siteConfig.registration.incorporated,
+        slogan: siteConfig.tagline,
+        description: siteConfig.description,
+        url: absoluteUrl("/"),
+        logo: `${siteConfig.url}/logo.png`,
+        image: `${siteConfig.url}/og-image.jpg`,
+        telephone: siteConfig.phone.tel,
+        email: siteConfig.email,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: siteConfig.address.street,
+          addressLocality: siteConfig.address.locality,
+          addressRegion: siteConfig.address.region,
+          postalCode: siteConfig.address.postalCode,
+          addressCountry: siteConfig.address.country,
+        },
+        hasMap: siteConfig.mapUrl,
+        areaServed: [
+          { "@type": "City", name: "Chennai" },
+          { "@type": "State", name: "Tamil Nadu" },
+          { "@type": "Country", name: "India" },
+        ],
+        knowsAbout: [
+          "HR consulting",
+          "Human resource management",
+          "Recruitment and talent acquisition",
+          "HR policies and employee handbooks",
+          "Payroll processing",
+          "Performance management systems",
+          "Compensation and benefits",
+          "Training and development",
+          "Employee engagement",
+          "Statutory compliance",
+        ],
+        openingHours: siteConfig.hours,
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: siteConfig.phone.tel,
+          email: siteConfig.email,
+          contactType: "customer service",
+          areaServed: "IN",
+          availableLanguage: ["English"],
+        },
+        founder: { "@type": "Person", name: founder.name, jobTitle: founder.role },
+        sameAs,
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "HR Consulting Services",
+          itemListElement: allServices.map((s) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: s.name,
+              description: s.description,
+              url: absoluteUrl(`/services/${s.slug}`),
+            },
+          })),
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: absoluteUrl("/"),
+        name: siteConfig.name,
+        inLanguage: "en-IN",
+        publisher: { "@id": ORG_ID },
+      },
+    ],
+  };
+  return <JsonLdScript data={data} />;
+}
+
+/** BreadcrumbList for inner pages (helps Google show "Home › Services › …" in results). */
+export function BreadcrumbJsonLd({ trail }: { trail: { label: string; href?: string }[] }) {
+  return (
+    <JsonLdScript
+      data={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: trail.map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: c.label,
+          ...(c.href ? { item: absoluteUrl(c.href) } : {}),
+        })),
+      }}
+    />
+  );
+}
+
+/** Service schema for an individual service page. */
+export function ServiceJsonLd({ name, description, slug }: { name: string; description: string; slug: string }) {
+  return (
+    <JsonLdScript
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name,
+        serviceType: name,
+        description,
+        url: absoluteUrl(`/services/${slug}`),
+        provider: { "@id": ORG_ID },
+        areaServed: [
+          { "@type": "City", name: "Chennai" },
+          { "@type": "Country", name: "India" },
+        ],
+        audience: { "@type": "BusinessAudience", name: "Startups, SMEs and established organisations" },
+      }}
+    />
+  );
+}
+
+/** FAQPage schema. Only pass questions whose answers are final (no placeholders). */
+export function FaqJsonLd({ faqs }: { faqs: { q: string; a: string }[] }) {
+  return (
+    <JsonLdScript
+      data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }}
     />
   );
 }

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Contact } from "@/components/sections/Contact";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Book a consultation with ClassOne Consulting, Chennai. People-centred HR consulting for growing businesses.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Us: Book an HR Consultation in Chennai",
+  description:
+    "Contact ClassOne Consulting in Thoraipakkam, Chennai. Call +91 90254 12330, WhatsApp or email info@class1consulting.com to book an HR consultation.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
