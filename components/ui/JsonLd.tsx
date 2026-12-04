@@ -1,5 +1,5 @@
 import { siteConfig } from "@/lib/site-config";
-import { allServices, founder } from "@/lib/content";
+import { allServices, cityOfficialNames, founder } from "@/lib/content";
 import { absoluteUrl, ogImage, pageTitle, type PageSeo } from "@/lib/seo";
 
 const ORG_ID = `${siteConfig.url}/#organization`;
@@ -47,7 +47,8 @@ export function JsonLd() {
         },
         hasMap: siteConfig.mapUrl,
         areaServed: [
-          { "@type": "City", name: "Chennai" },
+          // Every city any service lists (Chennai first), plus the state and country.
+          ...Array.from(new Set(["Chennai", ...allServices.flatMap((s) => s.areas ?? [])])).map(city),
           { "@type": "State", name: "Tamil Nadu" },
           { "@type": "Country", name: "India" },
         ],
@@ -128,7 +129,25 @@ export function BreadcrumbJsonLd({ trail }: { trail: { label: string; href?: str
 }
 
 /** Service schema for an individual service page. */
-export function ServiceJsonLd({ name, description, slug }: { name: string; description: string; slug: string }) {
+/** schema.org City for a display name, with the official name as alternateName when they differ. */
+const city = (name: string) => {
+  const official = cityOfficialNames[name];
+  return official
+    ? { "@type": "City", name: official, alternateName: name }
+    : { "@type": "City", name };
+};
+
+export function ServiceJsonLd({
+  name,
+  description,
+  slug,
+  areas,
+}: {
+  name: string;
+  description: string;
+  slug: string;
+  areas?: string[];
+}) {
   return (
     <JsonLdScript
       data={{
@@ -139,10 +158,7 @@ export function ServiceJsonLd({ name, description, slug }: { name: string; descr
         description,
         url: absoluteUrl(`/services/${slug}`),
         provider: { "@id": ORG_ID },
-        areaServed: [
-          { "@type": "City", name: "Chennai" },
-          { "@type": "Country", name: "India" },
-        ],
+        areaServed: [...(areas?.length ? areas : ["Chennai"]).map(city), { "@type": "Country", name: "India" }],
         audience: { "@type": "BusinessAudience", name: "Startups, SMEs and established organisations" },
       }}
     />

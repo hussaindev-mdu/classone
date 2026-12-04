@@ -66,7 +66,7 @@ export const siteConfig = {
   },
 
   social: {
-    linkedin: "https://www.linkedin.com/company/classone-consulting-opc-private-limited",
+    linkedin: "https://www.linkedin.com/company/144151136",
     // Unverified, so hidden from the footer and structured data. Paste the real
     // profile URL here once ClassOne confirms it, and it reappears.
     instagram: "" as string,

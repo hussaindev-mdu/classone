@@ -38,7 +38,7 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <WebPageJsonLd {...seo} />
-      <ServiceJsonLd name={service.name} description={service.overview} slug={service.slug} />
+      <ServiceJsonLd name={service.name} description={service.overview} slug={service.slug} areas={service.areas} />
       <PageHeader
         label={`${serviceNumber(service)} — HR Consulting`}
         title={service.name}
@@ -74,6 +74,22 @@ export default async function ServicePage({ params }: Props) {
                 </li>
               ))}
             </ol>
+            {service.areas?.length ? (
+              <div className="mt-10">
+                <h2 className="label mb-4 !text-fg">Available in</h2>
+                <ul className="flex flex-wrap gap-2">
+                  {service.areas.map((a) => (
+                    <li
+                      key={a}
+                      className="inline-flex items-center gap-2 border border-line px-3 py-1.5 font-sans text-[11px] font-medium uppercase tracking-wide2 text-fg"
+                    >
+                      <span aria-hidden className="h-1.5 w-1.5 bg-red" />
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </Reveal>
         </div>
       </section>

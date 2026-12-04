@@ -86,6 +86,17 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          {/* Service areas, e.g. "HR operations in Chennai · Coimbatore · …" */}
+          {allServices
+            .filter((s) => s.areas?.length)
+            .map((s) => (
+              <p key={s.slug} className="mt-6 border-t border-line pt-4 text-[13px] leading-relaxed">
+                <Link href={`/services/${s.slug}`} className="text-fg hover:text-red-bright">
+                  {s.name.split(" & ")[0]} in
+                </Link>{" "}
+                {s.areas!.join(" · ")}
+              </p>
+            ))}
         </div>
       </div>
       <div className="border-t border-line">

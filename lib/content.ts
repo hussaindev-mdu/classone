@@ -22,6 +22,17 @@ export type Service = {
   seoDescription?: string;
   /** Slugs of closely related services, linked from the service page. */
   related?: string[];
+  /** Cities where this service is offered. Shown on the page and in structured data. */
+  areas?: string[];
+};
+
+/**
+ * Official names for cities listed by their common name in `areas`
+ * (used as schema.org alternateName so search engines match both).
+ */
+export const cityOfficialNames: Record<string, string> = {
+  Pondicherry: "Puducherry",
+  Trichy: "Tiruchirappalli",
 };
 
 export const intro = {
@@ -108,9 +119,10 @@ export const services: Service[] = [
     // Slug kept from the earlier "HR Operations" name so existing links keep working.
     slug: "hr-operations",
     name: "HR Operations & Business Partnering",
-    seoTitle: "Outsourced HR Operations in Chennai",
+    seoTitle: "HR Operations in Chennai, Coimbatore, Madurai",
     seoDescription:
-      "Outsourced HR operations in Chennai: employee lifecycle administration, attendance management, HR compliance, people data and HR business partnering.",
+      "Outsourced HR operations in Chennai, Coimbatore, Madurai, Pondicherry and Trichy: lifecycle administration, attendance management and HR compliance.",
+    areas: ["Chennai", "Coimbatore", "Madurai", "Pondicherry", "Trichy"],
     related: ["payroll-processing-coordination", "hr-policies-procedures-governance", "performance-management-system"],
     description:
       "End-to-end HR operational support, partnering with business leaders to align people practices with organizational goals.",
