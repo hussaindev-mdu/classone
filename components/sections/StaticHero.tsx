@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { preload } from "react-dom";
 import { ButtonLink } from "@/components/ui/Button";
 import { intro } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
@@ -11,18 +11,38 @@ const highlights = ["14+ years of HR experience", "India & UAE", "Founder-led pr
  * Desktop: building image on the right, fading into the page on the left.
  * Mobile: image on top, copy below.
  */
+/** Hero image in three widths (public/hero-768.webp, hero-1280.webp, hero.webp = 1920). */
+const HERO = {
+  src: withBase("/hero.webp"),
+  srcSet: [768, 1280]
+    .map((w) => `${withBase(`/hero-${w}.webp`)} ${w}w`)
+    .concat(`${withBase("/hero.webp")} 1920w`)
+    .join(", "),
+  sizes: "(min-width: 768px) 68vw, 100vw",
+};
+
 export function StaticHero() {
+  // Largest-contentful-paint image: preload the right width in <head>, like next/image's priority.
+  preload(HERO.src, { as: "image", imageSrcSet: HERO.srcSet, imageSizes: HERO.sizes, fetchPriority: "high" });
   return (
     <section aria-labelledby="home-title" className="relative overflow-hidden border-b border-line md:min-h-[100svh]">
       {/* Image */}
       <div className="relative mt-[72px] aspect-[16/10] w-full md:absolute md:inset-y-0 md:right-0 md:mt-0 md:aspect-auto md:w-[68%]">
-        <Image
-          src={withBase("/hero.webp")}
+        {/*
+          Plain <img> with srcset: GitHub Pages can't resize images, so next/image would
+          send the 1920px file to phones. Same box and fit as before (fill + object-cover).
+        */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={HERO.src}
+          srcSet={HERO.srcSet}
+          sizes={HERO.sizes}
+          width={1920}
+          height={1080}
           alt="The ClassOne Consulting office building at night with red accent lighting"
-          fill
-          priority
-          sizes="(min-width: 768px) 68vw, 100vw"
-          className="object-cover object-center"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
         {/* Fade the image into the page background */}
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent md:hidden" />
@@ -38,10 +58,11 @@ export function StaticHero() {
             <span className="label mb-6 flex items-center gap-4 !leading-normal">
               <span aria-hidden className="h-px w-10 bg-red" />
               {intro.positioning} in {siteConfig.city}
-            </span>
-            People<span className="text-red">.</span>
+            </span>{" "}
+            {/* The {" "} spaces are invisible but stop search engines reading "ChennaiPeople.Performance." */}
+            People<span className="text-red">.</span>{" "}
             <br />
-            Performance<span className="text-red">.</span>
+            Performance<span className="text-red">.</span>{" "}
             <br />
             Progress<span className="text-red">.</span>
           </h1>

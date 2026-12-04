@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "./site-config";
 import { IS_STATIC_EXPORT } from "./base-path";
+import type { Service } from "./content";
 
 /** Absolute URL: avoids the base path being applied twice on GitHub Pages. */
 export const ogImage = {
@@ -13,6 +14,13 @@ export const ogImage = {
 /** Absolute URL for a site path, for structured data. Matches the canonical URLs (trailing slash on GitHub Pages). */
 export const absoluteUrl = (path = "/") =>
   `${siteConfig.url}${path === "/" ? "/" : `${path}${IS_STATIC_EXPORT && !path.endsWith("/") ? "/" : ""}`}`;
+
+/** The title as it appears in the browser tab (layout template applied). */
+export const pageTitle = (title: string, absoluteTitle = false) =>
+  absoluteTitle ? title : `${title} | ${siteConfig.name}`;
+
+/** Page SEO inputs shared by pageMetadata() and <WebPageJsonLd>. */
+export type PageSeo = { title: string; description: string; path: string; absoluteTitle?: boolean };
 
 /**
  * Per-page metadata: title, description, canonical URL, and matching Open Graph /
@@ -33,7 +41,7 @@ export function pageMetadata({
   path: string;
   absoluteTitle?: boolean;
 }): Metadata {
-  const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
+  const fullTitle = pageTitle(title, absoluteTitle);
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
@@ -53,5 +61,14 @@ export function pageMetadata({
       description,
       images: [ogImage.url],
     },
+  };
+}
+
+/** Title, description and path for a service page. Shorter "| ClassOne" suffix keeps titles ≤ ~60 chars. */
+export function serviceSeo(service: Service) {
+  return {
+    title: `${service.seoTitle ?? `${service.name} in ${siteConfig.city}`} | ${siteConfig.shortName}`,
+    description: service.seoDescription ?? service.description,
+    path: `/services/${service.slug}`,
   };
 }

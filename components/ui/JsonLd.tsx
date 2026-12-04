@@ -1,6 +1,6 @@
 import { siteConfig } from "@/lib/site-config";
 import { allServices, founder } from "@/lib/content";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, ogImage, pageTitle, type PageSeo } from "@/lib/seo";
 
 const ORG_ID = `${siteConfig.url}/#organization`;
 const WEBSITE_ID = `${siteConfig.url}/#website`;
@@ -25,7 +25,7 @@ export function JsonLd() {
         "@type": "ProfessionalService",
         "@id": ORG_ID,
         name: siteConfig.name,
-        alternateName: ["ClassOne", "Class1 Consulting", "ClassOne HR Consulting"],
+        alternateName: siteConfig.shortName,
         legalName: siteConfig.legalName,
         taxID: siteConfig.registration.gstin,
         identifier: { "@type": "PropertyValue", propertyID: "CIN", value: siteConfig.registration.cin },
@@ -62,8 +62,10 @@ export function JsonLd() {
           "Training and development",
           "Employee engagement",
           "Statutory compliance",
+          "POSH awareness training",
+          "POSH Internal Committee training",
         ],
-        openingHours: siteConfig.hours,
+        ...(siteConfig.hours ? { openingHours: siteConfig.hours } : {}),
         contactPoint: {
           "@type": "ContactPoint",
           telephone: siteConfig.phone.tel,
@@ -72,7 +74,13 @@ export function JsonLd() {
           areaServed: "IN",
           availableLanguage: ["English"],
         },
-        founder: { "@type": "Person", name: founder.name, jobTitle: founder.role },
+        founder: {
+          "@type": "Person",
+          name: founder.name,
+          jobTitle: founder.role,
+          image: `${siteConfig.url}${founder.photo}`,
+          hasCredential: founder.credentials.map((c) => ({ "@type": "EducationalOccupationalCredential", name: c })),
+        },
         sameAs,
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -153,6 +161,36 @@ export function FaqJsonLd({ faqs }: { faqs: { q: string; a: string }[] }) {
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },
         })),
+      }}
+    />
+  );
+}
+
+/**
+ * WebPage schema for one page, tied to the site-wide WebSite and organisation
+ * nodes by @id. Uses the same inputs as pageMetadata() so they always match.
+ */
+export function WebPageJsonLd({
+  title,
+  description,
+  path,
+  absoluteTitle = false,
+  type = "WebPage",
+}: PageSeo & { type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "FAQPage" }) {
+  const url = absoluteUrl(path);
+  return (
+    <JsonLdScript
+      data={{
+        "@context": "https://schema.org",
+        "@type": type,
+        "@id": `${url}#webpage`,
+        url,
+        name: pageTitle(title, absoluteTitle),
+        description,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": ORG_ID },
+        primaryImageOfPage: { "@type": "ImageObject", url: ogImage.url },
       }}
     />
   );

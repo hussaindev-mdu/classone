@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, type PageSeo } from "@/lib/seo";
+import { WebPageJsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CareersForm } from "@/components/sections/CareersForm";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Careers: Jobs via HR Consultants in Chennai",
+const seo: PageSeo = {
+  title: "Careers & Job Opportunities in Chennai",
   description:
     "Looking for your next role? Share your profile and resume with ClassOne Consulting, Chennai, and we'll contact you when a suitable opportunity comes up.",
   path: "/careers",
-});
+};
+
+export const metadata: Metadata = pageMetadata(seo);
 
 /* DRAFT COPY: confirm wording with ClassOne. */
 const steps = [
@@ -22,7 +25,9 @@ const steps = [
 export default function CareersPage() {
   return (
     <>
+      <WebPageJsonLd {...seo} />
       <PageHeader
+        keywordLabel="Careers and job opportunities in Chennai"
         label="Careers"
         title="Find your next opportunity."
         intro="Share your profile with ClassOne. We'll review it against current and upcoming opportunities and contact you if there's a suitable match."

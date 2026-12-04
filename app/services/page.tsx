@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, type PageSeo } from "@/lib/seo";
+import { WebPageJsonLd } from "@/components/ui/JsonLd";
 import { intro } from "@/lib/content";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Services } from "@/components/sections/Services";
 import { Industries } from "@/components/sections/Industries";
 import { CtaBand } from "@/components/sections/CtaBand";
 
-export const metadata: Metadata = pageMetadata({
-  title: "HR Consulting Services in Chennai",
+const seo: PageSeo = {
+  title: "HR Consultancy Services in Chennai",
   description:
-    "Complete HR services in Chennai: HR strategy, recruitment, HR policies, payroll processing, performance management, training, employee engagement and exits.",
+    "HR consultancy services in Chennai across the employee lifecycle: HR strategy, recruitment, HR policies, payroll, training, POSH and employee exits.",
   path: "/services",
-});
+};
+
+export const metadata: Metadata = pageMetadata(seo);
 
 export default function ServicesPage() {
   return (
     <>
+      <WebPageJsonLd {...seo} type="CollectionPage" />
       <PageHeader
+        keywordLabel="HR consultancy services in Chennai"
         label="Services"
         title="Your complete HR consulting partner."
         intro={intro.positioningText}

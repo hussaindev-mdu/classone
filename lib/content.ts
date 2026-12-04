@@ -16,6 +16,12 @@ export type Service = {
   outcomes: string[];
   /** Optional named core offerings shown as panels on the service page. */
   highlights?: { title: string; text: string }[];
+  /** Search title, ≤ ~49 chars ("| ClassOne" is appended). Falls back to the name. */
+  seoTitle?: string;
+  /** Meta description, ~140–155 chars. Falls back to the description. */
+  seoDescription?: string;
+  /** Slugs of closely related services, linked from the service page. */
+  related?: string[];
 };
 
 export const intro = {
@@ -47,6 +53,10 @@ export const services: Service[] = [
   {
     slug: "hr-strategic-management",
     name: "HR Strategic Management",
+    seoTitle: "HR Strategy Consulting in Chennai",
+    seoDescription:
+      "Strategic HR consulting in Chennai: HR frameworks aligned with your business goals, HR advisory, organisational strategy and workforce optimisation.",
+    related: ["hr-operations", "hr-policies-procedures-governance", "learning-organisational-development"],
     description: "We develop and implement strategic HR frameworks aligned with your business goals.",
     overview:
       "We develop and implement strategic HR frameworks aligned with your business goals. We provide HR advisory, organisational strategy, workforce optimisation and leadership support.",
@@ -61,6 +71,10 @@ export const services: Service[] = [
   {
     slug: "talent-acquisition-workforce-planning",
     name: "Talent Acquisition & Workforce Planning",
+    seoTitle: "Recruitment & Talent Acquisition in Chennai",
+    seoDescription:
+      "End-to-end recruitment services in Chennai: talent sourcing, screening, interviewing, onboarding and manpower planning for startups and SMEs.",
+    related: ["hr-operations", "compensation-benefits", "training-development"],
     description: "We manage end-to-end recruitment, talent sourcing, screening, interviewing and onboarding.",
     overview:
       "We manage end-to-end recruitment, talent sourcing, screening, interviewing and onboarding. We help businesses plan manpower requirements and build the right workforce.",
@@ -75,6 +89,10 @@ export const services: Service[] = [
   {
     slug: "hr-policies-procedures-governance",
     name: "HR Policies, Procedures & Employee Governance",
+    seoTitle: "HR Policies & Compliance Services in Chennai",
+    seoDescription:
+      "HR policy and compliance services in Chennai: employee handbooks, HR policies, SOPs, workplace guidelines, statutory compliance and HR documentation.",
+    related: ["posh-awareness-training", "hr-operations", "employee-separation-statutory-settlements"],
     description: "We design employee handbooks, HR policies, SOPs and workplace guidelines.",
     overview:
       "We design employee handbooks, HR policies, SOPs and workplace guidelines. We support employment governance, statutory compliance and HR documentation.",
@@ -90,6 +108,10 @@ export const services: Service[] = [
     // Slug kept from the earlier "HR Operations" name so existing links keep working.
     slug: "hr-operations",
     name: "HR Operations & Business Partnering",
+    seoTitle: "Outsourced HR Operations in Chennai",
+    seoDescription:
+      "Outsourced HR operations in Chennai: employee lifecycle administration, attendance management, HR compliance, people data and HR business partnering.",
+    related: ["payroll-processing-coordination", "hr-policies-procedures-governance", "performance-management-system"],
     description:
       "End-to-end HR operational support, partnering with business leaders to align people practices with organizational goals.",
     overview:
@@ -113,6 +135,10 @@ export const services: Service[] = [
   {
     slug: "performance-management-system",
     name: "Performance Management System",
+    seoTitle: "Performance Management Consulting in Chennai",
+    seoDescription:
+      "Performance management consulting in Chennai: appraisal frameworks, KPIs and KRAs, goal setting, performance reviews and improvement plans (PIP).",
+    related: ["compensation-benefits", "learning-organisational-development", "training-development"],
     description: "We design performance appraisal frameworks, KPIs, KRAs and employee evaluation processes.",
     overview:
       "We design performance appraisal frameworks, KPIs, KRAs and employee evaluation processes. We support goal setting, performance reviews, feedback and Performance Improvement Plans (PIP).",
@@ -127,6 +153,10 @@ export const services: Service[] = [
   {
     slug: "payroll-processing-coordination",
     name: "Payroll Processing & Coordination",
+    seoTitle: "Payroll Management Services in Chennai",
+    seoDescription:
+      "Payroll management services in Chennai: monthly payroll processing, salary calculations, payslips, reconciliation and statutory payroll requirements.",
+    related: ["compensation-benefits", "hr-operations", "employee-separation-statutory-settlements"],
     description: "We provide monthly payroll processing, salary calculations, payslips and payroll reconciliation.",
     overview:
       "We provide monthly payroll processing, salary calculations, payslips and payroll reconciliation. We coordinate payroll inputs, deductions, reimbursements and statutory payroll requirements.",
@@ -141,6 +171,10 @@ export const services: Service[] = [
   {
     slug: "compensation-benefits",
     name: "Compensation & Benefits",
+    seoTitle: "Compensation & Benefits Consulting in Chennai",
+    seoDescription:
+      "Compensation and benefits consulting in Chennai: salary structures, incentive plans, employee benefits, CTC analysis and salary benchmarking.",
+    related: ["payroll-processing-coordination", "performance-management-system", "employee-engagement-welfare"],
     description: "We design salary structures, compensation frameworks, incentive plans and employee benefits.",
     overview:
       "We design salary structures, compensation frameworks, incentive plans and employee benefits. We provide CTC analysis, salary benchmarking and compensation advisory services.",
@@ -155,6 +189,10 @@ export const services: Service[] = [
   {
     slug: "learning-organisational-development",
     name: "Learning & Organisational Development",
+    seoTitle: "Organisational Development Consulting in Chennai",
+    seoDescription:
+      "Organisational development consulting in Chennai: skill-gap analysis, learning strategies, leadership development and organisational effectiveness.",
+    related: ["training-development", "performance-management-system", "hr-strategic-management"],
     description: "We identify organisational skill gaps and develop learning strategies.",
     overview:
       "We identify organisational skill gaps and develop learning strategies. We support leadership development, talent development and organisational effectiveness.",
@@ -169,6 +207,10 @@ export const services: Service[] = [
   {
     slug: "training-development",
     name: "Training & Development",
+    seoTitle: "Employee Training & Development in Chennai",
+    seoDescription:
+      "Employee training and development in Chennai: induction, behavioural and technical training, training needs analysis and programme evaluation.",
+    related: ["posh-awareness-training", "learning-organisational-development", "performance-management-system"],
     description: "We coordinate employee training programmes, induction, behavioural and technical training.",
     overview:
       "We coordinate employee training programmes, induction, behavioural and technical training. We support training needs analysis, programme evaluation and employee skill enhancement.",
@@ -183,6 +225,10 @@ export const services: Service[] = [
   {
     slug: "employee-engagement-welfare",
     name: "Employee Engagement & Welfare",
+    seoTitle: "Employee Engagement & Welfare in Chennai",
+    seoDescription:
+      "Employee engagement services in Chennai: engagement initiatives, welfare programmes, recognition schemes, satisfaction surveys and retention strategies.",
+    related: ["posh-awareness-training", "training-development", "compensation-benefits"],
     description: "We develop employee engagement initiatives, employee welfare programmes and recognition schemes.",
     overview:
       "We develop employee engagement initiatives, employee welfare programmes and recognition schemes. We support employee satisfaction surveys, retention strategies and workplace well-being initiatives.",
@@ -197,6 +243,10 @@ export const services: Service[] = [
   {
     slug: "employee-separation-statutory-settlements",
     name: "Employee Separation & Statutory Settlements",
+    seoTitle: "Employee Separation & F&F Settlements in Chennai",
+    seoDescription:
+      "Employee separation support in Chennai: exit formalities, full and final settlements, statutory settlement requirements and exit documentation.",
+    related: ["payroll-processing-coordination", "hr-policies-procedures-governance", "hr-operations"],
     // DRAFT COPY: the client's text for this service was cut off ("Read more"). Confirm with ClassOne.
     description: "We manage employee separations, exit formalities and full and final settlements.",
     overview:
@@ -208,6 +258,30 @@ export const services: Service[] = [
       "Statutory settlement requirements and exit documentation",
     ],
     outcomes: ["Smooth, respectful exits", "Settlements done right", "Compliant exit records"],
+  },
+  {
+    slug: "posh-awareness-training",
+    name: "POSH Awareness & Training",
+    seoTitle: "POSH Training & Awareness in Chennai",
+    seoDescription:
+      "POSH training in Chennai: employee awareness workshops, Internal Committee orientation, manager briefings and training records under the POSH Act, 2013.",
+    related: ["hr-policies-procedures-governance", "training-development", "employee-engagement-welfare"],
+    description:
+      "We run workplace POSH awareness sessions for employees, with role-based orientation and capacity building for Internal Committee members.",
+    overview:
+      "ClassOne Consulting offers workplace POSH awareness sessions for employees, along with role-based orientation and capacity building for Internal Committee members. Training covers respectful workplace conduct, prevention and reporting, confidentiality, the Committee’s responsibilities and complaint-handling procedures. The POSH Act, 2013 makes employers responsible for holding regular employee awareness programmes and orienting Internal Committee members.",
+    includes: [
+      "Employee awareness workshops and refresher sessions",
+      "Internal Committee orientation and capacity building",
+      "Manager and leadership briefings on workplace responsibilities",
+      "Training materials and attendance records",
+    ],
+    // DRAFT COPY: outcomes written for the site, review with ClassOne.
+    outcomes: [
+      "A safer, more respectful workplace",
+      "A confident, well-prepared Internal Committee",
+      "Documented POSH Act awareness programmes",
+    ],
   },
 ];
 
@@ -240,6 +314,8 @@ export const engagementOptions = [
 export const founder = {
   name: "Kumaran Ilangovan",
   role: "Founder & CEO - Principal Consultant",
+  photo: "/kumaran-ilangovan.webp",
+  credentials: ["Certified PoSH Enabler & Trainer"],
   bio: [
     "Kumaran is a senior HR professional with more than 14 years of progressive experience in human resources and administration across India and the UAE. He has held HR leadership and business partner roles in multicultural, multinational environments, including group-level responsibility supporting companies in the UAE and India.",
     "His experience spans recruitment, HR strategy, employee relations, performance management, learning and development, compensation and benefits, HR policies, governance, compliance coordination, HR systems, analytics and budgeting. He has partnered with boards, executives, managers and employees to align people practices with operational and business needs.",
@@ -272,7 +348,7 @@ export const whyPoints = [
 /** Figures taken from the company profile. */
 export const stats = [
   { value: 14, suffix: "+", label: "Years of HR experience" },
-  { value: 11, suffix: "", label: "HR services" },
+  { value: services.length, suffix: "", label: "HR services" },
   { value: 2, suffix: "", label: "Countries: India & UAE" },
   { value: 3, suffix: "", label: "Ways to engage" },
 ];

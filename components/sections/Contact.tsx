@@ -8,14 +8,28 @@ export function Contact({ index = "07", headingLevel = "h2" }: { index?: string;
     <section id="contact" aria-labelledby="contact-title" className="py-28 md:py-40">
       <div className="container-site grid gap-16 lg:grid-cols-12 lg:gap-12">
         <Reveal className="lg:col-span-5">
-          <p className="label mb-5 flex items-center gap-4">
-            {index && <span className="text-red-bright">{index}</span>}
-            <span aria-hidden className="h-px w-10 bg-red" />
-            Contact
-          </p>
-          <Heading id="contact-title" className="display text-balance text-[clamp(2.5rem,5.5vw,4.75rem)]">
-            Book a consultation.
-          </Heading>
+          {headingLevel === "h1" ? (
+            // Contact page: the label sits inside the h1 (same look) so the heading carries a search phrase.
+            <Heading id="contact-title" className="display text-balance text-[clamp(2.5rem,5.5vw,4.75rem)]">
+              <span className="label mb-5 flex items-center gap-4 !leading-normal">
+                {index && <span className="text-red-bright">{index}</span>}
+                <span aria-hidden className="h-px w-10 bg-red" />
+                Contact our HR consultants in Chennai
+              </span>{" "}
+              Book a consultation.
+            </Heading>
+          ) : (
+            <>
+              <p className="label mb-5 flex items-center gap-4">
+                {index && <span className="text-red-bright">{index}</span>}
+                <span aria-hidden className="h-px w-10 bg-red" />
+                Contact
+              </p>
+              <Heading id="contact-title" className="display text-balance text-[clamp(2.5rem,5.5vw,4.75rem)]">
+                Book a consultation.
+              </Heading>
+            </>
+          )}
           <p className="mt-6 max-w-md text-base leading-relaxed md:text-lg">
             For HR consulting enquiries and partnership conversations, tell us where your business is today.
           </p>

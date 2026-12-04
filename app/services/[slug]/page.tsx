@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
-import { ServiceJsonLd } from "@/components/ui/JsonLd";
+import { pageMetadata, serviceSeo } from "@/lib/seo";
+import { ServiceJsonLd, WebPageJsonLd } from "@/components/ui/JsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allServices, getService, serviceNumber } from "@/lib/content";
@@ -19,11 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getService((await params).slug);
   if (!service) return {};
-  return pageMetadata({
-    title: `${service.name} Services in Chennai`,
-    description: `${service.description} Expert ${service.name} support for startups and SMEs in Chennai from ClassOne Consulting.`,
-    path: `/services/${service.slug}`,
-  });
+  return pageMetadata({ ...serviceSeo(service), absoluteTitle: true });
 }
 
 /*
@@ -34,10 +30,14 @@ export default async function ServicePage({ params }: Props) {
   const service = getService((await params).slug);
   if (!service) notFound();
 
-  const related = allServices.filter((s) => s.slug !== service.slug).slice(0, 3);
+  // Hand-picked related services first (contextual internal links), topped up in list order.
+  const picked = (service.related ?? []).map(getService).filter((s) => s !== undefined);
+  const related = [...picked, ...allServices.filter((s) => s.slug !== service.slug && !picked.includes(s))].slice(0, 3);
+  const seo = serviceSeo(service);
 
   return (
     <>
+      <WebPageJsonLd {...seo} />
       <ServiceJsonLd name={service.name} description={service.overview} slug={service.slug} />
       <PageHeader
         label={`${serviceNumber(service)} — HR Consulting`}
@@ -124,7 +124,7 @@ export default async function ServicePage({ params }: Props) {
         <div className="container-site">
           <div className="mb-10 flex items-end justify-between gap-6">
             <h2 id="related-title" className="display text-[clamp(1.75rem,3.5vw,2.75rem)]">
-              More HR services
+              Related HR services
             </h2>
             <Link
               href="/services"

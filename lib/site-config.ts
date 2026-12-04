@@ -67,7 +67,9 @@ export const siteConfig = {
 
   social: {
     linkedin: "https://www.linkedin.com/company/classone-consulting-opc-private-limited",
-    instagram: "https://www.instagram.com/classoneconsulting", // PLACEHOLDER
+    // Unverified, so hidden from the footer and structured data. Paste the real
+    // profile URL here once ClassOne confirms it, and it reappears.
+    instagram: "" as string,
   },
 
   // Google Maps link for the office (used in structured data).
@@ -86,8 +88,9 @@ export const siteConfig = {
     googleAnalyticsId: "",
   },
 
-  // Optional: business hours for JSON-LD. PLACEHOLDER.
-  hours: "Mo-Sa 09:30-18:30",
+  // Business hours for JSON-LD, e.g. "Mo-Sa 09:30-18:30". Empty until ClassOne
+  // confirms them; structured data leaves them out while empty.
+  hours: "" as string,
 } as const;
 
 export const whatsappHref = `https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent(

@@ -43,15 +43,17 @@ export function Footer() {
             >
               <LinkedInIcon className="h-4 w-4" />
             </a>
-            <a
-              href={siteConfig.social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="ClassOne on Instagram"
-              className="cut-corner flex h-10 w-10 items-center justify-center bg-white/[0.06] text-fg transition-colors duration-600 ease-brand hover:bg-red"
-            >
-              <InstagramIcon className="h-4 w-4" />
-            </a>
+            {siteConfig.social.instagram && (
+              <a
+                href={siteConfig.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="ClassOne on Instagram"
+                className="cut-corner flex h-10 w-10 items-center justify-center bg-white/[0.06] text-fg transition-colors duration-600 ease-brand hover:bg-red"
+              >
+                <InstagramIcon className="h-4 w-4" />
+              </a>
+            )}
           </div>
         </div>
 

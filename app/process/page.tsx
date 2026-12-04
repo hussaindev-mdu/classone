@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
-import { FaqJsonLd } from "@/components/ui/JsonLd";
+import { pageMetadata, type PageSeo } from "@/lib/seo";
+import { FaqJsonLd, WebPageJsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Process } from "@/components/sections/Process";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBand } from "@/components/sections/CtaBand";
 
-export const metadata: Metadata = pageMetadata({
+const seo: PageSeo = {
   title: "How We Work: Our HR Consulting Process",
   description:
-    "How ClassOne Consulting delivers HR consulting in three steps: understand your business, design a practical HR plan, then implement it. Plus answers to common questions.",
+    "How ClassOne Consulting works in three steps: understand your business, design a practical HR plan, then implement it. Plus answers to common questions.",
   path: "/process",
-});
+};
+
+export const metadata: Metadata = pageMetadata(seo);
 
 /** Answers based on the company profile. PLACEHOLDER: confirm pricing with ClassOne. */
 const faqs = [
@@ -25,7 +27,7 @@ const faqs = [
   },
   {
     q: "Which areas of HR do you cover?",
-    a: "The complete employee lifecycle: HR strategic management, talent acquisition and workforce planning, HR policies and governance, HR operations, performance management, payroll, compensation and benefits, learning and organisational development, training, employee engagement and welfare, and employee separation and statutory settlements.",
+    a: "The complete employee lifecycle: HR strategic management, talent acquisition and workforce planning, HR policies and governance, HR operations, performance management, payroll, compensation and benefits, learning and organisational development, training, employee engagement and welfare, employee separation and statutory settlements, and POSH awareness and training.",
   },
   {
     q: "How is pricing structured?",
@@ -40,8 +42,10 @@ const faqs = [
 export default function ProcessPage() {
   return (
     <>
+      <WebPageJsonLd {...seo} />
       <FaqJsonLd faqs={faqs.filter((f) => !f.a.includes("PLACEHOLDER"))} />
       <PageHeader
+        keywordLabel="Our HR consulting process"
         label="Process"
         title="How we work."
         intro="Three clear steps, so you always know what happens next and why."

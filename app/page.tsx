@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, type PageSeo } from "@/lib/seo";
+import { WebPageJsonLd } from "@/components/ui/JsonLd";
 import { StaticHero } from "@/components/sections/StaticHero";
 import { About } from "@/components/sections/About";
 import { Services } from "@/components/sections/Services";
@@ -8,17 +9,20 @@ import { Numbers } from "@/components/sections/Numbers";
 // import { Testimonials } from "@/components/sections/Testimonials";
 import { CtaBand } from "@/components/sections/CtaBand";
 
-export const metadata: Metadata = pageMetadata({
+const seo: PageSeo = {
   title: "HR Consulting Company in Chennai | ClassOne Consulting",
   absoluteTitle: true,
   description:
-    "ClassOne Consulting is an HR consulting company in Chennai for startups and SMEs: recruitment, HR policies, payroll, performance management and HR compliance.",
+    "ClassOne Consulting is an HR consulting company in Chennai for startups and SMEs: recruitment, HR policies, payroll, performance management and compliance.",
   path: "/",
-});
+};
+
+export const metadata: Metadata = pageMetadata(seo);
 
 export default function Home() {
   return (
     <>
+      <WebPageJsonLd {...seo} />
       <StaticHero />
       <About index="01" moreLink />
       <Services index="02" />

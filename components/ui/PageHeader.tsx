@@ -11,9 +11,15 @@ export function PageHeader({
   title,
   intro,
   crumbs = [],
+  keywordLabel,
 }: {
   label: string;
   title: React.ReactNode;
+  /**
+   * SEO: when set, this replaces `label` and is rendered inside the h1 (same look),
+   * so the main heading carries a search phrase without changing the big title.
+   */
+  keywordLabel?: string;
   intro?: string;
   crumbs?: Crumb[];
 }) {
@@ -45,11 +51,23 @@ export function PageHeader({
           </ol>
         </nav>
         <Reveal>
-          <p className="label mb-6 flex items-center gap-4">
-            <span aria-hidden className="h-px w-10 bg-red" />
-            {label}
-          </p>
-          <h1 className="display max-w-5xl text-balance text-[clamp(2.75rem,7vw,6.5rem)]">{title}</h1>
+          {keywordLabel ? (
+            <h1 className="display max-w-5xl text-balance text-[clamp(2.75rem,7vw,6.5rem)]">
+              <span className="label mb-6 flex items-center gap-4 !leading-normal">
+                <span aria-hidden className="h-px w-10 bg-red" />
+                {keywordLabel}
+              </span>{" "}
+              {title}
+            </h1>
+          ) : (
+            <>
+              <p className="label mb-6 flex items-center gap-4">
+                <span aria-hidden className="h-px w-10 bg-red" />
+                {label}
+              </p>
+              <h1 className="display max-w-5xl text-balance text-[clamp(2.75rem,7vw,6.5rem)]">{title}</h1>
+            </>
+          )}
           {intro && <p className="mt-8 max-w-2xl text-pretty text-base leading-relaxed md:text-lg">{intro}</p>}
         </Reveal>
       </div>
