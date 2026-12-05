@@ -25,8 +25,6 @@ jobs:
           node-version: 22
           cache: npm
 
-      # Provides the base path ("/<repo>" for project sites, "" for a custom
-      # domain or <user>.github.io) and the public URL of the site.
       - id: pages
         uses: actions/configure-pages@v5
 
@@ -35,8 +33,11 @@ jobs:
       - name: Build static export
         run: npm run build:pages
         env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Served from the custom domain root, so no sub-path. Set explicitly
+          # (not from configure-pages) so canonical URLs are always https,
+          # even before "Enforce HTTPS" is switched on in Settings → Pages.
+          BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: https://class1consulting.com
 
       - uses: actions/upload-pages-artifact@v3
         with:

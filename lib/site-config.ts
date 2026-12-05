@@ -17,7 +17,7 @@ export const siteConfig = {
   description:
     "ClassOne Consulting is your complete HR consulting partner in Chennai. We help startups, SMEs and established organisations build structured HR functions and compliant, efficient people management practices.",
 
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.classoneconsulting.in", // PLACEHOLDER domain
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://class1consulting.com",
 
   city: CITY,
 
