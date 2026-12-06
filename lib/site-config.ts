@@ -45,8 +45,6 @@ export const siteConfig = {
 
   // General enquiries.
   email: "info@class1consulting.com",
-  // Founder's direct address. Client wrote "class1conssulting.com" (double s); assumed typo. CONFIRM.
-  founderEmail: "kumaran@class1consulting.com",
 
   // Form delivery for the GitHub Pages (static) build. These are public by design:
   // they are sent from the visitor's browser, so keeping them here is safe.
@@ -54,8 +52,10 @@ export const siteConfig = {
     // Contact form → Formspree. The ID is the part after /f/ in the form's
     // endpoint, e.g. https://formspree.io/f/xyzabcd → "xyzabcd".
     formspreeFormId: "xwloggre",
-    // Careers form → Web3Forms access key (resume attachments need a Pro key). PLACEHOLDER
-    web3formsKey: "",
+    // Careers form → FormSubmit (free, emails the resume as an attachment). Either the
+    // inbox address, or the private token FormSubmit gives after first activation
+    // (hides the address from the page source).
+    formsubmitTarget: "info@class1consulting.com",
   },
 
   whatsapp: {

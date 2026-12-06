@@ -27,11 +27,6 @@ export function Footer() {
                 {siteConfig.email}
               </a>
             </li>
-            <li>
-              <a href={`mailto:${siteConfig.founderEmail}`} className="hover:text-fg">
-                {siteConfig.founderEmail}
-              </a>
-            </li>
           </ul>
           <div className="mt-5 flex gap-3">
             <a

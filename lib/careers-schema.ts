@@ -3,7 +3,7 @@ import { z } from "zod";
 export const EXPERIENCE_OPTIONS = ["Fresher", "Less than 2 years", "2–5 years", "5–10 years", "10+ years"] as const;
 export const NOTICE_OPTIONS = ["Immediate", "15 days", "30 days", "60 days", "90 days"] as const;
 
-/** Resume rules. 5 MB matches the Web3Forms Pro single-attachment limit. */
+/** Resume rules. 5 MB keeps well under FormSubmit's 10 MB per-submission limit. */
 export const RESUME_MAX_BYTES = 5 * 1024 * 1024;
 export const RESUME_EXTENSIONS = [".pdf", ".doc", ".docx"] as const;
 export const RESUME_ACCEPT =

@@ -111,7 +111,7 @@ GitHub Pages only serves static files, so `npm run build:pages` (`GITHUB_PAGES=t
 - the `/api/contact` route is left out of this build (it lives in `route.server.ts`, which only the
   server build picks up);
 - the contact form sends enquiries through [Formspree](https://formspree.io) and the careers form
-  sends applications (with resume) through [Web3Forms](https://web3forms.com); both email the
+  sends applications (with resume) through [FormSubmit](https://formsubmit.co); both email the
   owner. Client-side validation and the honeypot still apply. Both services do their own spam
   filtering, but there is no server-side rate limit of ours on this target;
 - `BASE_PATH` (e.g. `/classone`) is applied to routes and to every asset URL,
@@ -133,8 +133,7 @@ GitHub Pages only serves static files, so `npm run build:pages` (`GITHUB_PAGES=t
 3. Set the form keys in `lib/site-config.ts` under `forms` (they are public by design):
    - `formspreeFormId`: create a form at formspree.io with the owner's email address; the ID is
      the part after `/f/` in the form's endpoint.
-   - `web3formsKey`: an access key from web3forms.com registered with the owner's email address
-     (resume attachments need a Pro key).
+   - `formsubmitTarget`: the inbox address (or the private token FormSubmit issues after activation)
 4. Push to `main` (or run the workflow manually). `.github/workflows/deploy-pages.yml` builds with
    the correct base path and site URL and publishes `out/`. The site appears at
    `https://<you>.github.io/<repo>/`.

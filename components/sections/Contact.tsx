@@ -49,9 +49,6 @@ export function Contact({ index = "07", headingLevel = "h2" }: { index?: string;
                 <a href={`mailto:${siteConfig.email}`} className="block text-fg hover:text-red-bright">
                   {siteConfig.email}
                 </a>
-                <a href={`mailto:${siteConfig.founderEmail}`} className="mt-1 block text-fg hover:text-red-bright">
-                  {siteConfig.founderEmail}
-                </a>
               </dd>
             </div>
             <div>
