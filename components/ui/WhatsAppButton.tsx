@@ -21,13 +21,16 @@ const prefersReducedMotion = () =>
  *  - emojis float up out of it every few seconds (and on hover),
  *  - a soft pulse ring ripples behind it,
  *  - a one-time greeting bubble pops out (once per browser session).
- * All motion is skipped for visitors who prefer reduced motion.
+ * For visitors who prefer reduced motion, the automatic effects (periodic emojis, pulse,
+ * wiggle) are off; the emoji pop still plays when they hover or tap the button themselves,
+ * since that motion is triggered by their own action.
  */
 export function WhatsAppButton() {
   const [visible, setVisible] = useState(false);
   const [particles, setParticles] = useState<Particle[]>([]);
   const [greeting, setGreeting] = useState(false);
   const nextId = useRef(0);
+  const lastUserBurst = useRef(0);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -44,8 +47,9 @@ export function WhatsAppButton() {
     };
   }, [pathname]);
 
-  const burst = useCallback((count = 3) => {
-    if (prefersReducedMotion()) return;
+  /** `byUser`: triggered by hover/tap, so it still plays when the visitor prefers reduced motion. */
+  const burst = useCallback((count = 3, byUser = false) => {
+    if (!byUser && prefersReducedMotion()) return;
     const start = Math.floor(Math.random() * EMOJIS.length);
     const fresh: Particle[] = Array.from({ length: count }, (_, i) => ({
       id: nextId.current++,
@@ -56,6 +60,14 @@ export function WhatsAppButton() {
     }));
     setParticles((p) => [...p, ...fresh].slice(-12));
   }, []);
+
+  /** Hover and tap both fire on touch screens; ignore the second within a moment. */
+  const userBurst = () => {
+    const now = Date.now();
+    if (now - lastUserBurst.current < 900) return;
+    lastUserBurst.current = now;
+    burst(4, true);
+  };
 
   const removeParticle = (id: number) => setParticles((p) => p.filter((x) => x.id !== id));
 
@@ -158,7 +170,8 @@ export function WhatsAppButton() {
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         tabIndex={visible ? 0 : -1}
-        onMouseEnter={() => burst(4)}
+        onMouseEnter={userBurst}
+        onTouchStart={userBurst}
         onClick={() => setGreeting(false)}
         className="wa-wiggle group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-transform duration-600 ease-brand hover:scale-[1.06] focus-visible:outline-white"
       >

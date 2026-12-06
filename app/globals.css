@@ -123,14 +123,12 @@
   }
 }
 
+/* Reduced motion: automatic effects off. Emojis are only spawned by the visitor's own
+   hover/tap in that case (see WhatsAppButton.tsx), so they are left to play. */
 @media (prefers-reduced-motion: reduce) {
-  .wa-emoji,
   .wa-pulse,
   .wa-wiggle {
     animation: none;
-  }
-  .wa-emoji {
-    display: none;
   }
 }
 
