@@ -52,7 +52,10 @@ export const siteConfig = {
     // Contact form → Formspree. The ID is the part after /f/ in the form's
     // endpoint, e.g. https://formspree.io/f/xyzabcd → "xyzabcd".
     formspreeFormId: "xwloggre",
-    // Careers form → FormSubmit (free, emails the resume as an attachment). Either the
+    // Careers form → Cloudflare Worker + Resend (see cloudflare-worker/README.md). When set,
+    // it is used instead of FormSubmit.
+    careersEndpoint: "https://classone-careers.hussaindev07.workers.dev" as string,
+    // Careers form fallback → FormSubmit (free, emails the resume as an attachment). Either the
     // inbox address, or the private token FormSubmit gives after first activation
     // (hides the address from the page source).
     formsubmitTarget: "info@class1consulting.com",

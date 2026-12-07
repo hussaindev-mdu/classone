@@ -1,0 +1,13 @@
+name = "classone-careers"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Websites allowed to call this Worker (exact origins, comma separated).
+ALLOWED_ORIGINS = "https://class1consulting.com,https://www.class1consulting.com"
+# Sender: must be on a domain verified in Resend. No mailbox needed.
+FROM_ADDRESS = "careers@class1consulting.com"
+# Where applications are delivered (the Outlook / Microsoft 365 inbox).
+TO_ADDRESS = "info@class1consulting.com"
+
+# Secret (not stored here): RESEND_API_KEY. Set it with `npx wrangler secret put RESEND_API_KEY`.

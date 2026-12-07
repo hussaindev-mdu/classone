@@ -10,3 +10,7 @@ next-env.d.ts
 
 # Original source frames (already converted into public/frames)
 classone_hero_frames
+
+# Cloudflare Worker local secrets and build cache
+.dev.vars
+.wrangler/

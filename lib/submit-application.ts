@@ -8,6 +8,8 @@ const FALLBACK = `We couldn't send your application right now. Please try again,
 
 /**
  * Sends a job application with the resume attached.
+ *  - When siteConfig.forms.careersEndpoint is set: multipart POST to our Cloudflare Worker,
+ *    which emails the resume as an attachment (cloudflare-worker/).
  *  - When siteConfig.forms.formsubmitTarget is set (any build, incl. `npm run dev`):
  *    multipart form POST to FormSubmit (free, file uploads up to 10 MB total), which emails
  *    the form owner with the resume attached. The target is the inbox address or FormSubmit's
@@ -16,6 +18,9 @@ const FALLBACK = `We couldn't send your application right now. Please try again,
  */
 export async function submitApplication(data: ApplicationData, resume: File): Promise<ApplicationResult> {
   if (data.website) return { ok: true }; // honeypot
+
+  const endpoint = siteConfig.forms.careersEndpoint;
+  if (endpoint) return postToWorker(endpoint, data, resume);
 
   const target = siteConfig.forms.formsubmitTarget;
 
@@ -35,6 +40,25 @@ export async function submitApplication(data: ApplicationData, resume: File): Pr
 
   const ok = await postToFormSubmit(target, data, resume);
   return ok ? { ok: true } : { ok: false, error: FALLBACK };
+}
+
+async function postToWorker(endpoint: string, data: ApplicationData, resume: File): Promise<ApplicationResult> {
+  try {
+    const fd = new FormData();
+    fd.append("fullName", data.fullName);
+    fd.append("position", data.position);
+    fd.append("email", data.email);
+    fd.append("website", data.website ?? "");
+    fd.append("rows", JSON.stringify(applicationRows(data)));
+    fd.append("resume", resume, resume.name);
+    const res = await fetch(endpoint, { method: "POST", body: fd });
+    const body = (await res.json().catch(() => ({}))) as { ok?: boolean };
+    if (res.ok && body.ok) return { ok: true };
+    console.error("[careers] Worker rejected the submission:", res.status);
+  } catch (err) {
+    console.error("[careers] Could not reach the Worker:", err);
+  }
+  return { ok: false, error: FALLBACK };
 }
 
 /**

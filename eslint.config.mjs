@@ -5,7 +5,7 @@ const config = [
   ...nextVitals,
   ...nextTs,
   {
-    ignores: [".next/**", "node_modules/**", "next-env.d.ts", "classone_hero_frames/**", "public/**"],
+    ignores: [".next/**", "node_modules/**", "next-env.d.ts", "classone_hero_frames/**", "public/**", "cloudflare-worker/**"],
   },
 ];
 export default config;
