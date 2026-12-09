@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     q: "How is pricing structured?",
-    a: "[PLACEHOLDER] Pricing depends on the engagement option and scope. We share a clear proposal once we understand the business and the immediate challenge.",
+    a: "Pricing depends on the engagement option and scope. We share a clear proposal once we understand the business and the immediate challenge.",
   },
   {
     q: "Who will we work with?",

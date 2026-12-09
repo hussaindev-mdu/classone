@@ -399,9 +399,3 @@ export const testimonials = [
   },
 ];
 
-/** Partnership, as stated by ClassOne (26 Nov 2026). Text only: no partner logo without their permission. */
-export const partnership = {
-  role: "Authorised Franchise / Recruitment Partner",
-  partner: "Hirevoo Recruitment and Marketing Private Limited",
-  relatedServiceSlug: "talent-acquisition-workforce-planning",
-};
